@@ -1,0 +1,213 @@
+\documentclass[12pt, letterpaper]{article}
+\usepackage[mmddyyyy]{datetime}
+
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage{mathtools}
+\usepackage{eulervm}
+\usepackage[skip=10pt plus1pt]{parskip}
+\usepackage{textalpha}
+
+\usepackage[margin=1in]{geometry}
+\linespread{1.20}
+\usepackage{enumerate}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[T1]{fontenc}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{multirow,array}
+\usepackage{graphicx}
+\usepackage{physics}
+\usepackage{bm}
+\usepackage{tikz}
+\usepackage[longnamesfirst]{natbib}
+\usepackage{comment}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{accents}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{fancyvrb}
+\usepackage{cancel}
+\usepackage{amsmath}
+
+\usepackage{tzplot}
+\usepackage{istgame}
+\usepackage{makecell}
+
+\VerbatimFootnotes
+
+\graphicspath{{Images/}}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\newtheorem{axiom}{Axiom}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Ex}[1]{\mathbb{E}\left[#1\right]}
+\renewcommand{\Pr}[1]{\mathbb{P}\left(#1\right)}
+\newcommand{\plim}{\mathrm{plim}}
+\newcommand{\pc}[1]{\frac{\dot{#1}(t)}{#1(t)}}
+\renewcommand\qedsymbol{$\blacksquare$}
+\newcommand{\ubar}[1]{\underaccent{\bar}{#1}}
+
+\title{Homework 19 \\ Actuarial Corporate Finance}
+\author{Alejandro Flores-Brown}
+
+\begin{document}
+
+    \maketitle
+
+
+    \section{H 19-1}
+
+    \subsection{}
+
+    The Black-Scholes formula for a call option is given by
+
+    \[C_0 = S_0 \Phi(d_1) - \e^{-rT} \Phi(d_2) K\]
+
+    Taking the partial derivative with respect to \(S_0\) yields
+
+    \[ \frac{\partial C_0}{\partial S_0} = S_0 \frac{\partial \Phi(d_1)}{\partial S_0} + \Phi(d_1) - K \e^{-rT} \frac{\partial \Phi(d_2)}{\partial S_0}  \]
+
+    The function \(\Phi\) is just the CDF of the normal distribution, so its derivative should be the PDF \(\phi\). However, we will also have to think about the derivative of each \(d_i\) with respect to \(S_0\) because of the chain rule. Let us first examine \(d_2\): 
+
+    \[  d_2 = d_1 - \sigma \sqrt{T} \implies \frac{\partial d_2}{\partial S_0} = \frac{\partial d_1}{\partial S_0}\] 
+
+    That means that we can write
+
+    \[  \frac{\partial C_0}{\partial S_0} = S_0 \phi(d_1) \frac{\partial d_1}{\partial S_0} + \Phi(d_1) - K \e^{-rT} \phi(d_2) \frac{\partial d_1}{\partial S_0} = \Phi(d_1) + \frac{\partial d_1}{\partial S_0} \left[  S_0 \phi(d_1) - K\e^{-rT} \phi(d_2)\right]  \]
+
+    We are done if we can show that the bracketed term equals zero, which follows immediately from the hint provided in the homework. Unfortunately I ran out of time to show it myself, but assuming it is true we get
+
+    \[  \frac{\partial C_0}{\partial S_0} = \Phi(d_1)  \]
+
+    as required.
+
+    \subsection{}
+
+    Looking at the call and put option, we see that we should have \(\Delta_C = \Phi(d_1)\) and \(\Delta_P = - \Phi(-d_1)\). Intuitively, given that the stock in this model has an equal probability of moving up or down in any period, a stock with a higher value should be closer to being above the strike price for the call (so closer to being in-the-money) and farther away from being in-the-money for the put. I am not sure exactly what it would mean to generalize this insight, but the way I would think about it is that any security with a positive payoff based on the stock being valued high should have a price increasing with \(S_0\) under a model like Black-Scholes, and any security with a positive payoff based on the stock being valued low should have a price decreasing with \(S_0\).
+
+    \subsection{}
+
+    noted this --- there does not appear to be an actual problem attached.
+
+    \section{H 19-2}
+
+    \subsection{}
+
+    We have 
+
+    \[ d_1 = \frac{\ln(\frac{50}{47}) + \left(0.08 + \frac{0.3^2}{2}\right) \times 1}{0.3 \sqrt{1}} = 0.62    \]
+
+    and \(d_2 = d_1 - 0.3 = 0.32\). This gives \(\Phi(d_1) = 0.7324\) and \(\Phi(d_2) = 0.6255\). Then the put option price is given by
+
+    \[ P_{K,T} = K \e^{-rT} \Phi\left(- d_2\right) - S_0 \Phi\left(- d_1\right) = 47 \e^{-0.08} \times (1 - 0.6255) - 50 (1 - 0.7324) = 29.63\]
+
+    \subsection{}
+
+    The Black-Scholes model is just the limit of the binomial model with infinitesimally small time periods, so we could theoretically compute a similar option price by increasing the number of periods between \(0\) and \(T\) to a very large number.
+
+    \subsection{}
+
+    The option has \(\Delta = -0.2676\), so the put option price decreases by about \(27\) cents when the stock price goes up by a dollar.
+
+
+
+    \section{Notes}
+
+    The Delta of an option is the partial derivative of the option price with respect to the stock price: if the stock price changes by \(1\), the stock price should change by \(\Delta\). Suppose we own \(N\) options priced at \(X_t\) and let \(\Delta_t = \frac{\partial X_t}{\partial S_t}\) be the current Delta. The option position is an exposure to equity risk: if \(S_t\) increases by \(1\), the option price increases by \(\Delta_t N\). This equity risk can be mitigated by shorting \(N \Delta_t\) shares of the stock. The value of the portfolio then becomes 
+    \[V_{PF} = N X_t - N \Delta_t S_t\] 
+    and the partial derivative becomes 
+    \[ N \frac{\partial X_t}{\partial S_t} - N \Delta_t 1  = N (\Delta - \Delta) = 0\]
+    
+    This idea is more generally what we call \emph{Delta Hedging}: constructing a hedging portfolio with the underlying asset so the Delta of the overall position is zero. This protection lasts as long as \(Delta\) remains the same; more generally, one would have to rebalance continuously to maintain perfect protection (like we'd expect given the setup of Black-Scholes!) However, in practice this is very hard: besides the fact that continuous rebalancing is essentially impossible in practice, there are also typically transaction costs associated with the rebalancing that would not make this profitable anyway.
+
+    From the previous lesson: the option price is \(X_t = \Delta_t S_t + B_t\). That means to replicate the option payout \(X_t\), we start by purchasing \(\Delta_t\) shares of stock and investing \(B_t\) risk-free. Delta hedging instead uses the opposite position: shorting the stock and borrowing \(B_t\) risk-free. (Why still buy or sell the option if you're hedging? There are institutions that earn a premium by buying and selling options to market participants, and hedging allows them to minimize risk exposure until a counterparty comes along. note: this real-world scenario implies that trading options is often more expensive than trading the underlying stock!)
+
+    Suppose we buy \(N\) options at \(t = 0\) at \(X_0\) with stock price \(S_0\). The unhedged profit at \(1\) should be \(N \left(X_1 - X_0 \e^r\right)\). With hedging, we buy \(N\) options, short \(N \Delta\) shares, and borrow \(N (X_0 - \Delta_0 S_0)\). Then the profit is \(N (X_1 - X_0 \e^r) - N \Delta_0 (S_1 - S_0 \e^r)\) The goal is for the hedge profit to be closer to \(0\) than the unhedged profit: we take an overall loss in profit in the good scenario to limit the downside risk of the market not moving in the right direction.
+
+    \section{X 20-1}
+
+    We are given \(S_0 = 60\), \(\sigma = 0.45\), and \(r = 0.1\) (and access to borrowing and lending). The position is \(-100\) of a \(T = 0.75\), \(K = 65\) call option and a delta hedge. After one month, the stock price increases to \(65\).
+
+    \begin{enumerate}
+    \item We first have to determine the profit or loss of the investment without the hedge. At \(t = 0\), we have
+    
+    \[ d_1 = \frac{\ln(\frac{60}{65}) + \left(0.1 + \frac{0.45^2}{2}\right) \times 0.75}{0.45 \sqrt{0.75}} \approx 0.18 \implies \Phi(d_1) = 0.5714      \]
+
+    and \(d_2 = d_1 - \sigma \sqrt{T} = 0.1819 - 0.45 \sqrt{0.75} = -0.2078 \approx -0.21 \implies \Phi(d_2) \approx 0.4168\). This gives the original call price as 
+
+    \[ C_0 = S_0 \Phi(d_1) - \e^{-rT} \Phi(d_2) K \approx 9.1496     \]
+
+    We do the same calculation with \(S_h = 65\) and \(T = \frac{8}{12}\) to find the price after one month, giving \(C_h \approx 11.4755\). At time \(0\), Mary receives \(100C_0 = 914.96\) and invests this money at the risk-free rate. At time \(h = \frac{1}{12}\), she has liabilities from the options worth \(100 C_h = 1147.55\) and the risk-free investment of \(914.96 \e^{\frac{1}{12} \times 0.1}\) so her profit is
+
+    \[ 914.96 \e^{\frac{r}{12}} - 1147.55 = -224.93    \]
+
+    \item Now we calculate the components of the hedging portfolio. The call option \(\Delta\) at \(0\) is \(\Delta_0 = \Phi(d_1) \approx 0.5714\), so Mary's hedging strategy entails purchasing \(100 \Delta_0 = 57.14\) shares of the stock for \(57.14 S_0 = 3528.48\) and borrowing \(3428.40 - 914.96 = 2513.44\).
+    
+    \item The profit of the hedging portfolio at time \(h = \frac{1}{12}\) is \(57.13 S_h - 100 C_h - 2513.44 \e^{\frac{1}{12}} = 3208\). This has turned the large loss into a small profit! (Though this is particular to this scenario and not a guaranteed benefit of hedging.)
+    
+    \item The goal of hedging is to bring the profit and loss closer to \(0\), which happened here. The loss turning into a profit is pure coincidence; the shrinking in absolute value is the desired outcome. How could the hedge be improved? Mary cannot control the movements of the stock price, bu through hedging she can control how much she will be financially affected by them. She could have achieved an even closer profit/loss to zero by rebalancing her hedging portfolio more frequently than monthly.
+    
+    \end{enumerate}
+
+    \section{H 19-3} We are given a call option with \(T = 0.25\), \(S_0 = 50 = K\), \(\Delta = 0.6179\), \(r = 0.1\), \(\sigma < 0.5\), and the assumption that a year has \(365\) days so we don't have to think about leap years. 
+
+    \subsection{}
+
+    We first find the initial price of the option. This is given by
+
+    \[ C_0 = S_0 \Phi(d_1) - \e^{-rT} \Phi(d_2) K   \]
+
+    We first need to find \(d_2\). The given \(\Delta = 0.6179\) corresponds to \(d_1 = 0.30\), so we should have \(d_2 = 0.3 - \sqrt{0.25} \sigma = 0.3 - 0.5 \sigma\). At present \(\sigma\) is undetermined, but we should be able to find this from the formula for \(d_1\):
+
+    \[ 0.3 = \frac{0 + 0.25 \left( 0.1 + \frac{\sigma^2}{2} \right)}{0.5 \sigma} \implies 0.15 \sigma = 0.025 + 0.125 \sigma^2 \implies 0 = 0.025 - 0.15 \sigma + 0.125 \sigma^2    \]
+
+    The quadratic formula gives 
+
+    \[ \sigma = \frac{0.15 \pm \sqrt{0.15^2 - 4 \times 0.025 \times 0.125}}{2 \times 0.125} = \frac{0.15 \pm \sqrt{0.0225 - 0.0125}}{0.25} \implies \sigma \in \{0.2, 1\}   \]
+
+    and the given restriction implies \(\sigma = 0.2\). Then we have \(d_2 = 0.3 - 0.2 \times 0.5 = 0.2\) and \(\Phi(d_2) \approx 0.5793\). With this in hand, we can calculate the call price:
+
+    \[ C_0 = 50 \left( 0.6179 - 0.5793 \e^{-0.25 \times 0.1}  \right) \approx 2.645     \]
+
+    as required.
+
+    \subsection{}
+
+    The Delta hedge for a single call option requires purchasing \(1 \times \Delta_0\) shares of stock for \(\Delta_0 S_0\) and borrowing \(1 \times \Delta_0 S_0 - 1 \times C_0\). This means that we purchase \(0.6179\) shares of stock for \(30.895\) and borrowing \(28.25\) to construct the Delta hedge.
+
+    \subsection{}
+
+    After one day, the stock price decreases to \(49.60\). Finding the profit without the hedge requires finding the new price of the call option --- unfortunately, this is not extended to maturity, so I do not believe we can simply declare \(C = 0\). Instead, we recalculate the stock price:
+    
+    \[ C_{\frac{1}{365}} = 49.6 \times \Phi(d_1) - 50 \e^{-0.1 \times \left(0.25 - \frac{1}{365}\right)} \times \Phi(d_2)   \]
+
+    I believe we should also recalculate \(\Phi(d_1)\) and \(\Phi(d_2)\) here, though I expect them to be close enough that I could just use the old \(d_1\) and \(d_2\) given the stock price has not moved very much and \(T\) has not meaningfully changed. This gives
+
+    \[ d_1 = \frac{\ln(\frac{49.6}{50}) + \left(0.1 + \frac{0.2^2}{2}\right) \times \left(0.25 - \frac{1}{365}\right)}{0.2 \sqrt{0.25 - \frac{1}{365}}} \approx 0.22   \]
+
+    and \(d_2 = d_1 - 0.2 \sqrt{0.25 - \frac{1}{365}} \approx 0.12\). These are in fact substantially different, so my intuition was wrong here --- good to know. This gives \(\Phi(d_1) \approx 0.5871\) and \(\Phi(d_2) \approx 0.5478\). so we find the call price as 
+
+    \[ C_{\frac{1}{365}} = 49.6 \times 0.5871 - 50 \e^{-0.1 \times \left(0.25 - \frac{1}{365}\right)} \times 0.5478 = 2.40   \]
+
+    and the unhedged profit as
+
+    \[ \pi_{UH} = 2.645\e^{\frac{0.1}{365}} - 2.40 = 0.25    \]
+
+    With hedging, we instead have
+
+    \[ \pi_H = 0.6179 \times 49.6 - 2.40 - 28.25 \e^{\frac{0.1}{365}} = -0.08   \]
+
+    The profit has turned into a loss, but we have something smaller in magnitude which is the real goal.
+
+    
+
+\end{document}
