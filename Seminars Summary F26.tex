@@ -31,6 +31,7 @@
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage{fancyvrb}
+\usepackage{titling}
 \VerbatimFootnotes
 
 \graphicspath{{Images/}}
@@ -51,6 +52,12 @@
 \newcommand{\ubar}[1]{\underaccent{\bar}{#1}}
 
 \title{Notes on Lectures, Fall 2026}
+\author{}
+\date{}
+\preauthor{}
+\postauthor{}
+\predate{}
+\postdate{}
 
 \begin{document}
 
@@ -58,20 +65,70 @@
 
     \section{1}
 
+    (I appear to have forgotten to write down the title here and I can't find it in my email; oops!)
+
     The paper is asking how AI is helping insurance companies, using natural language processing to read job postings and identify how much firms are hiring people who use AI. Main takeaway is that it seems to impact underwriting and claims (in terms of saving time) but perhaps not at the firm level.
 
-    Separate takeaway: try separating state-level data by amount of premium as well as population!
+    Separate takeaway: try separating state-level data by amount of premium as well as population! I imagine this is obvious if you work mainly with insurance, but as someone whose main academic home is economics I am less used to that.
 
-    \section{2}
+    \section{Do Firms Matter when Workers can go it Alone?}
 
-    \section{3}
+    This paper explores the impact of a self-employment option using the real estate market in Texas. The idea here is that the Texas data is unique in keeping track whether a real estate agent is a registered agent or a registered broker, and the structure of the market (where each agent must work for a broker) means promoting into a broker can mean the real estate agent goes to work for themselves. The result, consistent with what one would expect, is that the outside option of self-employment increases earnings.
 
-    \section{4}
+    This is a paper whose main contribution is data, so most of the time was spent on the market details and the specifics of the dataset. I think this might have actually been somewhat detrimental to the paper --- the work mainly focused on running some regressions, but it seemed like the sort of topic where writing down a model of what was going on would have clarified some things and perhaps led to some additional questions, though in fairness to the authors it seems that they started with obtaining the data and doing the empirical work and were only getting around to writing the theoretical portion at the point the paper was presented. (Though I question whether this order was correct!)
 
-    \section{5}
+    \section{Determinants and Life-Cycle Effects of Survival Ambiguity}
 
-    \section{6}
+    We can separate ambiguity (i.e. Knightian uncertainty, or the uncertainty about what true probabilities are, I think?) from the basic uncertainty used to calculate models. This paper attempts to measure ambiguity about one's future mortality using experimental data and then uses that data to calibrate a life-cycle model to determine the effects of ambiguity. The main theoretical finding is that increased ambiguity decreases savings, in an opposite fashion to the standard precautionary savings effect: with respect to mortality specifically, the ambiguity puts extra weight on bad outcomes (i.e. a person dies early) that would cause a person to save less. This theoretical result is confirmed by the collected data, so it seems like the data aligns with the theory. 
 
-    \section{7}
+    The concept of ambiguity is interesting --- it seems like a way of addressing a basic problem with the rational expectations model that does not require specific behavioral assumptions that I often find suspect. I might take this and see what happens when this is applied to a model of business cycles, for example. I am questioning as I review my notes whether the specific effect of ambiguity here would still apply if ambiguity is not applied to mortality specifically --- the main effect comes from putting weight on a bad outcome that means the agent has to fund less years of retirement, but my intuition is that extra weight on a bad outcome with respect to (say) job loss would not have the same effect.
+
+    \section{Local Labor Market Tightness and Job Quality: Evidence from Job Changes}
+
+    Traditional labor search models only focus on wage as a determinant of job quality. This paper uses a new(ish) Fed dataset, the SHED, which has data about non-pay measures of job quality to see if workers move to better quality jobs. The results show that (on average) they do, consistent with theory.
+
+    This paper is fairly straightforward, so little to note here --- I did not know about this dataset though, so that is something I will have to look into in case I could do something with it since labor search is one of the topics I am interested in.
+
+    \section{Quantifying Knowledge Spillovers using Firm and Product Dynamics}
+
+    This paper combines two models of growth, one with knowledge spillovers and one without, and quantifies them to see if the spillovers seem to be important in matching the real-world data. They are.
+
+    I have little to comment on the paper itself (this is not a topic that particularly interests me nor one that I have a lot of knowledge about.) One thing I noticed from the seminar is that the author presented his data first and then his model, which meant there was a lot of discussion of potential issues with the data that were answered once the model was presented. I wonder whether it would have made more sense to present the model first here? I think this is especially true because it's a model of growth and firm productivity --- we covered models of firm dynamics in class after this talk, and the discussion there emphasized that mapping the model to the data can be difficult because the quantities that we want aren't cleanly represented in the data.
+
+    \section{Social Insurance Spillovers: Evidence from Paid Sick Leave Mandates and Worker's Compensation}
+
+    This paper asks whether paid sick leave and worker's compensation are complements or substitutes: does adding one cause workers to take more or less of the other? The paper finds that they are substitutes for minor medical conditions (as might be expected intuitively): for example, workers who might otherwise take worker's compensation to manage bad days for chronic back pain instead take sick leave. This is important mostly because it changes how we might calculate the cost of insurance mandates. 
+
+    The paper seems very clean; very few notes since it feels straightforward and well-executed. I was particularly impressed with the slide presenting fifteen different robustness checks with different estimators; I have to see if I can find that to use as a reference if I ever end up doing something similar.
+
+    \section{Professional Capitalists and Top Wealth}
+
+    This paper (I think, assuming I interpreted the talk well enough!) extends a basic worker-capitalist model to a setting where capitalists face a constraint due to an implicit contract with investors: they have to maintain their holding of a certain share of a company to convince the investors that they won't sabotage the company for a short-term profit. This model explains why big-name capitalists (think the wealthiest people in the world) have so much money tied up in one company instead of diversifying.
+
+    The point of this paper is only to present a theoretical model; this makes it hard to evaluate without seeing how the model performs in more general settings. Compounding this problem is the lack of useful data: we have much data about how top capitalists behave! This makes me think this sort of model may have limited impact; while this model could expose an important financial friction for (say) considering the impact of taxes on entrepreneurs, I am not sure if this friction would actually say much that is useful about issues that affect most of the population, and we need the latter to calibrate most models. I believe (I think? This might actually be worth checking in the data?) that the finding that agents save more as permanent income increases holds for both entrepreneurs and workers, so unless there is a significant difference there, I am not sure it actually matters for general models. Now that I write this out, though, this is actually a topic worth checking empirically.
+
+    \section{Employer Choice in Workers' Compensation Insurance: Who Opts Out and Why?}
+
+    This paper studies a unique policy setting in Texas where firms have the option to opt out of the state worker's compensation program. This paper mostly exists to present the dataset and see what can be derived from it, but it also looks at who opts out of the program. I took notes on who the opt-out firms are, but I confess that I can't really decipher my notes here (oops).
+
+    The main takeway here is that I need to be more willing to raise points when I have one! I had a realization during the talk that I talked with Dr. Welch about afterwards and he thought was a good suggestion. There was some discussion during the talk about whether the proportion of immigrant labor could be driving some of the results, and I realized that it might be possible to approximate this at the industry level based on publically available numbers (while presumably adding some sort of constant multiplier since Texas should be expected to have more immigrant labor than most states.) This is a reminder to myself to actually speak up when I think I have something to contribute.
+
+    \section{Wildfire Risk, Homeowner's Insurance, and Mortgage Credit}
+
+    This paper uses data on California homeowner's insurance to see if there are any effects from wildfire risk. The paper shows that wildfire risk increases premiums, but the spillover into mortgage denial is limited.
+
+    What I was surprised about here was that the authors were only able to use \(10\%\) of their dataset due to computational constraints! This is obviously just a constraint imposed by the available computing power (the next speaker had a similar issue!) but this is a reminder that computational efficiency is in fact a really important thing to think about: you want to be able to work with your entire dataset, and decreasing the load of running your model on your desktop can be a good way to enable that.
+
+    \section{What does a Public Option Do? Evidence from California}
+
+    California has several public options in local markets; this paper uses this policy environment to study the impact of having a public option in the market on the rest of the market. The finding is that adding a public option decreases premiums in all markets, though the welfare effects are ambiguous because the public option loses money and needs to be paid for somehow.
+    
+    This paper seems neat, though my ability to discuss it is limited --- this is the problem with not being super familiar with the techniques of the industrial organization subfield. I'm not very interested in IO (or really firms in general), but this is probably something I should make an effort to learn at some point just to make sure I can understand the basics of the field in case a connection comes up to something that matters more to me.
+
+    \section{Social Security and Private Annuity Choice under Inflation Risk}
+
+    From a modeling standpoint, we should expect insurance companies to offer inflation-adjusted annuities in the US, but these options do not exist on the market. Furthermore, in a similar setting (the UK), these options were offered but were not taken up. Why? This paper proposes that Social Security, an inflation-adjusted annuity that is fixed in people's portfolios, effectively takes the place of an inflation-adjusted annuity, meaning that people rationally select into purchasing a different asset instead of an inflation-indexed annuity. Effectively, Social Security cuts the demand for an inflation-adjusted annuity such that it is not worth offering.
+
+    I really like this kind of paper: taking a real-world scenario that could be interpreted as a result of market inefficiencies or behavioral biases and showing that it could instead be a reasonable outcome with rational behavior if we take specific details of the market into account. I do have some questions about the computation, though --- it seems like there are more efficient ways to solve the problem that has been posed than the one that was chosen. It's hard to tell this without looking at the code and the specifics of the algorithm, but I have enough experience reading papers that pose this sort of portfolio choice problem to question whether there are improvements possible here. (I would need to follow up with the authors about that on my own time, though --- and after finals!)
 
 \end{document}

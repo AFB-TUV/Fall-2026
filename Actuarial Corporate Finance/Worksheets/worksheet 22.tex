@@ -1,0 +1,151 @@
+\documentclass[12pt, letterpaper]{article}
+\usepackage[mmddyyyy]{datetime}
+
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage{mathtools}
+\usepackage{eulervm}
+\usepackage[skip=10pt plus1pt]{parskip}
+\usepackage{textalpha}
+
+\usepackage[margin=1in]{geometry}
+\linespread{1.20}
+\usepackage{enumerate}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[T1]{fontenc}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{multirow,array}
+\usepackage{graphicx}
+\usepackage{physics}
+\usepackage{bm}
+\usepackage{tikz}
+\usepackage[longnamesfirst]{natbib}
+\usepackage{comment}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{accents}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{fancyvrb}
+\usepackage{cancel}
+\usepackage{amsmath}
+
+\usepackage{tzplot}
+\usepackage{istgame}
+\usepackage{makecell}
+
+\VerbatimFootnotes
+
+\graphicspath{{Images/}}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\newtheorem{axiom}{Axiom}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Ex}[1]{\mathbb{E}\left[#1\right]}
+\renewcommand{\Pr}[1]{\mathbb{P}\left(#1\right)}
+\newcommand{\plim}{\mathrm{plim}}
+\newcommand{\pc}[1]{\frac{\dot{#1}(t)}{#1(t)}}
+\renewcommand\qedsymbol{$\blacksquare$}
+\newcommand{\ubar}[1]{\underaccent{\bar}{#1}}
+
+\title{Worksheet 22 \\ Actuarial Corporate Finance}
+\author{Alejandro Flores-Brown}
+
+\begin{document}
+
+    \maketitle
+
+    \section{Option Payoffs}
+
+    We own (long) call options with strike prices \(40\) and \(60\). We short two call options with strike price \(50\). Draw the payoff of the portfolio.
+
+    (did this on paper; it basically is zero other than \((40,60)\) and a hat shape up and down to \(10\) for both the put and call options.)
+
+    \section{Put-Call Parity}
+
+    \[ P + S = C + K \e^{-rT} \iff C - P = S - K \e^{-rT} \] 
+
+    \section{Binomial Tree}
+
+    \begin{align*}
+    u &= \e^{rh + \sigma \sqrt{h}}\\
+    d &= \e^{rh - \sigma \sqrt{h}} \\
+    p^* &= \frac{\e^{rh} - d}{u - d} > 0
+    \end{align*}
+
+    We have a 3-period tree from \(S_0\) to \(S_0 uu\), \(S_0 ud\), \(S_0 dd\). The probabilities of the final outcomes are \(\left(p^*\right)^2\), \(2 p^* \left( 1 - p^*\right)\), and \(\left( 1 - p^* \right)^2\). More generally, the probabilities are given by the binomial probability distribution (which uses choose functions.)
+
+    \section{Black-Scholes}
+
+    Need to spend some time re-memorizing the Black-Scholes formula!
+
+    Deltas: 
+    \begin{align*}
+    d_1 &= \frac{\ln(\frac{S_0}{K}) + \left(r + \frac{\sigma^2}{2}\right) T}{\sigma \sqrt{T}} \\
+    d_2 &= d_1 - \sigma \sqrt{T}
+    \end{align*}
+
+    Options:
+    \begin{align*}
+    C &= S_0 \phi(d_1) - K \e^{-rT} \phi(d_2)\\
+    P &= K \e^{-rT} \phi(d_2) - S_0 \phi(d_1)
+    \end{align*}
+
+    Delta hedging:
+
+    \begin{align*}
+    \Delta_C &= \phi(d_1) \\
+    \Delta_P &= - \phi(-d_1) 
+    \end{align*}
+
+    \section{Replicating Portfolios and Arbitrage and Hedging Strategies}
+
+    \[ C = \Delta S + B   \]
+
+    Hedge the sale of \(100\) call options and show a payoff table:
+
+    \begin{tabular}{|c|c|}
+        \hline
+        \(t = 0\) & \(t = 1\) \\
+        \hline
+        \(100 C\) & \(- \max\left\{S_T - K, 0\right\}\)\\
+        \hline
+        \(- \Delta S\) & \(\Delta S_T\) \\
+        \hline
+        \(+ B\) & \( - B \e^{rT} \)\\
+        \hline
+    \end{tabular}
+
+    This person borrows \(B\) to fund expenditures: \(B = 100 \left(C - \Delta S_0\right)\). Put option should be similar except we flip the signs of \(\Delta S\) and \(B\)? 
+
+    Put options: \(P = \Delta S + B\).
+
+    \begin{tabular}{|c|c|}
+        \hline
+        \(t = 0\) & \(t = 1\) \\
+        \hline
+        \(100 P\) & \(- \max\left\{K - S_T, 0\right\}\)\\
+        \hline
+        \(- \Delta S > 0\) & \(\Delta S_T\) \\
+        \hline
+        \( - B\) & \( + B \e^{rT} \)\\
+        \hline
+    \end{tabular}
+
+    The difference here is that \(\Delta = - \phi( - d_1) < 0\), so \(- \Delta S > 0\). We still find \(100 \left(P - \Delta S_0 \right) = B\), but this time we should expect \(B\) to be negative.
+
+    \section{Delta Hedging with Rebalancing}
+
+    we rebalance \(\Delta S_t\) and \(B_t\) each period with delta hedging.
+
+
+
+\end{document}

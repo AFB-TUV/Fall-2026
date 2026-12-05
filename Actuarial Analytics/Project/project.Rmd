@@ -1,0 +1,29 @@
+---
+title: "Untitled"
+output: html_document
+date: "2026-11-30"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Preliminaries
+
+First we need to read in the CSV file. This is actually a provided utility in R, which struck me as surprising, but on second thought that's just because I'm used to using a language where even basic capabilities like plotting are outsourced to packages (Julia). Anyway: 
+
+```
+setwd("~/Actuarial Science/Fall 2026/Actuarial Analytics/Project")
+insurance <- read.csv("insurance.csv")
+summary(insurance)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+plot(pressure)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.

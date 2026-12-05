@@ -1,0 +1,129 @@
+\documentclass[12pt, letterpaper]{article}
+\usepackage[mmddyyyy]{datetime}
+
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage{mathtools}
+\usepackage{eulervm}
+\usepackage[skip=10pt plus1pt]{parskip}
+\usepackage{textalpha}
+
+\usepackage[margin=1in]{geometry}
+\linespread{1.20}
+\usepackage{enumerate}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[T1]{fontenc}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{multirow,array}
+\usepackage{graphicx}
+\usepackage{physics}
+\usepackage{bm}
+\usepackage{tikz}
+\usepackage[longnamesfirst]{natbib}
+\usepackage{comment}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{accents}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{fancyvrb}
+\usepackage{cancel}
+\usepackage{amsmath}
+
+\usepackage{tzplot}
+\usepackage{istgame}
+\usepackage{makecell}
+
+\VerbatimFootnotes
+
+\graphicspath{{Images/}}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\newtheorem{axiom}{Axiom}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Ex}[1]{\mathbb{E}\left[#1\right]}
+\renewcommand{\Pr}[1]{\mathbb{P}\left(#1\right)}
+\newcommand{\plim}{\mathrm{plim}}
+\newcommand{\pc}[1]{\frac{\dot{#1}(t)}{#1(t)}}
+\renewcommand\qedsymbol{$\blacksquare$}
+\newcommand{\ubar}[1]{\underaccent{\bar}{#1}}
+
+\title{Worksheet 20 \\ Actuarial Corporate Finance}
+\author{Alejandro Flores-Brown}
+
+\begin{document}
+
+    \maketitle
+
+    \section{Notes}
+
+    \(\Delta\): how the price of an option moves as the price of the underlying stock changes.
+
+    derivatives of the options with respect to the stock price: \(\frac{\partial C}{\partial S} = \phi(d_1)\) and \(\frac{\partial P}{\partial S} = -\phi(-d_1).\). We use the \(\Delta\) to set up an initial replicating portfolio for an option. 
+
+    We previously (in a one-period binomial model) used \(P = \Delta S_0 + B\) and \(\Delta = \frac{C_u - C_d}{S_u - S_d}\) 
+
+    Hedging: used to bring profit (including loss \(=\) negative profit!) closer to \(0\).
+
+    Dynamic hedging: rebalancing a portfolio continuously. (Static hedging is just the sort of thing we were doing with Put-Call parity!)
+
+    Who uses hedging? Portfolio managers, banks, market makers (middlemen who sell options), life insurers. What do they use it for? Insurance companies: used (in part) for ALM, matching duration of liabilities and surplus. More generally: meeting portfolio objectives, managing exposures, setting up offsetting positions, managing liabilities \& assets.
+
+    Delta Hedging: opposite of replication strategy. The idea is  that you replicate an option to hedge your exposure from that option. (The motivating example used in lecture was selling an option, but one could reasonably construct a Delta hedge with a bought option if that makes more sense for the portfolio!)
+
+    \section{W 20-1}
+
+    We are given a scenario about buying put options with \(N = 100\), \(T = \frac{9}{12}\), \(K = 60\), \(r = 0.06\), and assuming \(12\) months with \(4\) weeks each for a total of \(48\). 
+
+    \subsection{}
+
+    We are given the prices of the options at \(h = 0\) and \(h = 4\), so my intuition is that the profit at four weeks is just the difference between the put value at Week \(4\) and the price paid for them at time \(0\) moved forward through time: 
+
+    \[ N \left(P_{h = 4} - P_{h = 0} \e^{r \times \frac{1}{12}} \right) = 100 \left(8.5122 - 7.8052 \e^{0.06 \times \frac{1}{12}}\right) = -211.52 \]
+
+    \subsection{}
+
+    Now we want to see the profit if we Delta-hedge at time \(0\) but don't rebalance until the end of the month. Delta hedging requires that we buy \(N \Delta_0\) shares of the stock for \(N S_0\) and borrow \(N S_0 - N P_0\) at time \(0\). This means that we should have bought \(100 \times 0.37816 = 37.816\) shares of stock for \(100 \times 0.37816 \times 60 = 2268.96\) and borrowed \(2268.96 + 7.8052 \times 100 = 3049.48 \). 
+    
+    (Note to myself: why are we adding here instead of subtracting like we did with the selling a call option on the homework exercise? Because the goal is to make the initial portfolio expenditures sum to \(0\) -- here the put is an asset instead of a liability, so we have paid money for it instead of getting money from selling it. That means we need to fund this expenditure with the borrowed money, and because we need to fund two expenditures they are added. Point is that we always check that the Delta-hedged portfolio sums to \(0\).)
+
+    Then at \(t = 4\) we have the shares worth \(100 \Delta_0 S_4 = 37.816 \times 65 = 2458.04\), and our borrowed money is worth \(3064.77\). Our puts are worth \(100 \times 5.7291 = 572.91\) so the new profit is
+    \[ \pi_{4,H} = 572.91 + 2458.04 - 3064.77 = -33.82    \] 
+
+    \subsection{}
+
+    What if we Delta hedge and rebalance weekly? (Note: can we just compare \(h = 3\) and \(h = 4\) or do we have to sum all profits?) Assuming the profit is just the change from time \(3\) to time \(4\), we end up with 
+
+    \[ \pi_{4,H} = 572.91 + 2381.6 - 2955.30 = -0.79   \]
+
+    However, my intuition is that we should need to take into account prior periods' profits. Indeed this is true based on in-class answers. I will consult the solutions to see the exact numbers.
+
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        \(t\) & bought 100 put options & shares bought/sold & borrowing/lending \\
+        \hline
+        \(0\) & \(-780.52\) & \(-2268.96\) & \(3049.48\) \\
+        \hline
+        \(1\) & \(851.22\) & \(3.565 \times 58 = -206.73\) & \(+206.72?\) \\
+        \hline
+        \(2\) & & & \(-506\) \\
+        \hline
+        \(3\) & & & \(+ 201\)\\
+        \hline
+        \(4\) & \(572.91\) & \(36.64 \times 65 = 2381.60\) & \( -2965.98 \) \\
+        \hline
+    \end{tabular}
+
+    sum is \( 572.91 + 2381.60 - 2965.98 = -11.46\) or so
+
+
+
+\end{document}
