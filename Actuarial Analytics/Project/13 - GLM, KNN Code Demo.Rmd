@@ -1,0 +1,119 @@
+---
+title: "AS3504 Zheng - GLMs"
+output: 
+---
+
+This is an [R Markdown](http://rmarkdown.rstudio.com) Notebook. When you execute code within the notebook, the results appear beneath the code. 
+
+Try executing this chunk by clicking the *Run* button within the chunk or by placing your cursor inside it and pressing *Ctrl+Shift+Enter*. 
+
+```{r}
+# Chunk 1 - Always initialize libraries
+
+required.packages = c("ggplot2", "ggfortify", "readr", "corrgram", "plotly", "rpart", "tidyr", "tree", "reshape2", "corrplot", "caret", 
+                      "rpart.plot", "GGally", "gridExtra", "glmnet", "Metrics", "MASS", "RcmdrMisc", "data.table", "pROC",
+                      "e1071", "ISLR", "Hmisc", "randomForest", "bestglm", "tweedie", "actuar", "lmtest", "class", "FNN", "tidyverse", "broom", "boot", "ModelMetrics")
+
+lapply(required.packages, require, character.only=TRUE) # loads all the listed packages
+
+rm(list=ls()) #removes all stored variable names in R
+
+```
+
+Add a new chunk by clicking the *Insert Chunk* button on the toolbar or by pressing *Ctrl+Alt+I*.
+
+```{r}
+# Chunk 2
+
+# We use the mcdonald pollution dataset to start.
+data(mcdonald)
+help(mcdonald)
+summary(mcdonald)
+head(mcdonald)
+
+# Note that the link function can be specified in the glm() options too
+linmod <- glm(MORT ~ ., data = mcdonald, family = gaussian(link = "identity"))
+# Null deviance: intercept only model
+# Residual deviance: deviance from your model
+
+summary(linmod)
+
+# Gamma w/log link GLM
+gammaglm <- glm(MORT ~ ., data = mcdonald, family = Gamma(link = "log"))
+summary(gammaglm)
+
+# Stepwise Selection Setup
+nullglm <- glm(MORT ~ 1, data = mcdonald, family = Gamma(link = "log"))
+gammaglm <- glm(MORT ~ ., data = mcdonald, family = Gamma(link = "log"))
+
+# Forward Stepwise Selection
+fwd_step <- stepAIC(nullglm, scope = list(lower = nullglm, upper = gammaglm), direction = "forward")
+summary(fwd_step)
+
+# Backward Stepwise Selection with BIC
+back_step <- stepAIC(gammaglm, scope = list(lower = nullglm, upper = gammaglm), direction = "backward", k = log(nrow(mcdonald)))
+summary(back_step)
+
+# Predictions
+predict(back_step) # without gives the linear piece, not what you want
+predict(back_step, type = "response") # gives you the final prediction
+
+back_pred <- predict(back_step, type = "response")
+rmse(mcdonald$MORT, back_pred) # square root of mean squared error
+
+# Diagnostic plots
+glm.diag(back_step)
+# par(mar=c(1,1,1,1)) # fix for if Error in plot.new() : figure margins too large
+glm.diag.plots(back_step)
+
+# top left: deviance residuals against the fitted values
+# top right: normal QQ plot of the standardized deviance residuals
+# bottom left: plot of the Cook statistics against the standardized leverages
+# bottom right: Cook statistic this time plotted against case number to find influential points
+
+# K-Nearest Neighbors
+help(Default) # credit card default data
+head(Default) 
+
+defdata <- Default #make a copy
+
+defdata$student <- as.numeric(defdata$student) #KNN requires x inputs to be numeric
+summary(defdata) #Now, 1 is not student, 2 is student
+
+nrow(defdata) #number of rows of data
+
+# We will split the data into training data vs testing data.
+test <- 1:1000 #creates a vector from 1 to 1000
+testdata <- defdata[test,] #selects first 1000 rows of dataset
+nrow(testdata)
+
+traindata <- defdata[-test,]
+nrow(traindata)
+
+train.x <- select(traindata, c("student","balance","income")) # separate x explanatory variables to new dataset, knn requires it
+head(train.x)
+
+train.y <- traindata$default
+head(train.y)
+
+test.x <- select(testdata, c("student","balance","income"))
+
+test.y <- testdata$default
+
+set.seed(1) #set seed before KNN so results replicable
+knn.3 <- knn(train = train.x, test = test.x, cl = train.y, k = 3, prob = TRUE)
+#train = takes training input dataset, cl = classification output for training datsaet
+#test = takes test dataset, k = # of clusters chosen
+#https://stat.ethz.ch/R-manual/R-devel/library/class/html/knn.html
+#easy to use, but black box, hence have conceptual understanding of what algorithm is doing
+
+set.seed(1)
+knn.5 <- knn(train = train.x, test = test.x, cl = train.y, k = 5, prob = TRUE)
+
+set.seed(1)
+knn.7 <- knn(train = train.x, test = test.x, cl = train.y, k = 7, prob = TRUE)
+
+# Confusion Matrix
+confusionMatrix(knn.3, reference = test.y) # creates a confusion matrix
+
+```
