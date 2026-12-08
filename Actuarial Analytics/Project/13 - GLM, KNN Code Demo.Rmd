@@ -114,6 +114,6 @@ set.seed(1)
 knn.7 <- knn(train = train.x, test = test.x, cl = train.y, k = 7, prob = TRUE)
 
 # Confusion Matrix
-confusionMatrix(knn.3, reference = test.y) # creates a confusion matrix
+#confusionMatrix(knn.3, reference = test.y) # creates a confusion matrix
 
 ```
