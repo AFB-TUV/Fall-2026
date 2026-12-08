@@ -10,12 +10,16 @@ library(corrplot)
 library(car)
 #test criteria packages
 library(ISLR)
+library(lmtest)
 library(MASS)
 library(leaps)
+library(ggfortify)
 #calculate rmse
 library(Metrics)
-#KNN algorithm
+#KNN algorithm stuff
 library(class)
+library(FNN)
+library(dplyr)
 #tweedie distribution
 library(statmod)
 
@@ -31,7 +35,10 @@ summary(insurance)
 insurance$sex <- as.factor(insurance$sex)
 insurance$region <- as.factor(insurance$region)
 insurance$smoker <- as.factor(insurance$smoker)
-insurance$children <- as.factor(insurance$children)
+
+#We could also convert children to a categorical variable here (it is a discrete factor -- can't have half a child)
+#However, it seems better modeled as continuous to enforce some monotonicity.
+#This came up during modelling as important and it seems like it might be overfitting the data as a categorical.
 
 #split the data set; set a random seed, then randomly assign points to each set and verify
 set.seed(42)
@@ -62,8 +69,8 @@ bestsub_summ = summary(bestsub)
 #go through adjusted R^2, AIC, and BIC to see what each picks for the best model
 bestsub_summ$adjr2
 which.max(bestsub_summ$adjr2)
-coef(bestsub, 9)
-#adjusted R^2 keeps everything except one of the region and children factors, so it effectively recommends keeping everything
+coef(bestsub, 7)
+#adjusted R^2 keeps everything except one of the region factors, so it effectively recommends keeping everything
 
 which.min(bestsub_summ$cp)
 #AIC recommends the same
@@ -157,9 +164,82 @@ autoplot(mlr_four, which = 6) # Cook's vs leverage - high leverage, high influen
 #the one issue is that there appears to be some non-normality. We may want to look at some variable transformations for the GLM portion.
 
 #now we try some k-nearest neighbors modelling
-# come back to this
+#first we need to convert our factors to numeric variables for KNN regression to work
+#let's just remake our test dataset here
 
-knn.5 = knn(train = train, test = test, cl = train$expenses, k = 5)
+set.seed(42)
+insurance_knn <- insurance
+insurance_knn$sex <- as.numeric(insurance_knn$sex)
+insurance_knn$region <- as.numeric(insurance_knn$region)
+insurance_knn$smoker <- as.numeric(insurance_knn$smoker)
+
+sample_knn <- sample(c(TRUE, FALSE), nrow(insurance_knn), replace=TRUE, prob=c(0.7,0.3))
+knn_train  <- insurance_knn[sample_knn, ]
+knn_test   <- insurance_knn[!sample_knn, ]
+
+knn_train.x <- select(knn_train, c("age", "sex", "bmi", "children", "smoker", "region"))
+knn_test.x <- select(knn_test, c("age", "sex", "bmi", "children", "smoker", "region"))
+
+knn.5 <- knn.reg(train = knn_train.x, test = knn_test.x, y = knn_train$expenses, k = 5)
+rmse(knn_test$expenses, knn.5$pred)
+
+knn.10 <- knn.reg(train = knn_train.x, test = knn_test.x, y = knn_train$expenses, k = 10)
+rmse(knn_test$expenses, knn.10$pred)
+
+knn.15 <- knn.reg(train = knn_train.x, test = knn_test.x, y = knn_train$expenses, k = 15)
+rmse(knn_test$expenses, knn.15$pred)
+
+knn.16 <- knn.reg(train = knn_train.x, test = knn_test.x, y = knn_train$expenses, k = 16)
+rmse(knn_test$expenses, knn.16$pred)
+
+knn.17 <- knn.reg(train = knn_train.x, test = knn_test.x, y = knn_train$expenses, k = 17)
+rmse(knn_test$expenses, knn.17$pred)
+
+knn.18 <- knn.reg(train = knn_train.x, test = knn_test.x, y = knn_train$expenses, k = 18)
+rmse(knn_test$expenses, knn.18$pred)
+
+knn.19 <- knn.reg(train = knn_train.x, test = knn_test.x, y = knn_train$expenses, k = 19)
+rmse(knn_test$expenses, knn.19$pred)
+
+knn.20 <- knn.reg(train = knn_train.x, test = knn_test.x, y = knn_train$expenses, k = 20)
+rmse(knn_test$expenses, knn.20$pred)
+
+knn.21 <- knn.reg(train = knn_train.x, test = knn_test.x, y = knn_train$expenses, k = 21)
+rmse(knn_test$expenses, knn.21$pred)
+
+knn.22 <- knn.reg(train = knn_train.x, test = knn_test.x, y = knn_train$expenses, k = 22)
+rmse(knn_test$expenses, knn.22$pred)
+
+knn.23 <- knn.reg(train = knn_train.x, test = knn_test.x, y = knn_train$expenses, k = 23)
+rmse(knn_test$expenses, knn.23$pred)
+
+knn.24 <- knn.reg(train = knn_train.x, test = knn_test.x, y = knn_train$expenses, k = 24)
+rmse(knn_test$expenses, knn.24$pred)
+
+knn.25 <- knn.reg(train = knn_train.x, test = knn_test.x, y = knn_train$expenses, k = 25)
+rmse(knn_test$expenses, knn.25$pred)
+
+knn.30 <- knn.reg(train = knn_train.x, test = knn_test.x, y = knn_train$expenses, k = 30)
+rmse(knn_test$expenses, knn.30$pred)
+
+knn.50 <- knn.reg(train = knn_train.x, test = knn_test.x, y = knn_train$expenses, k = 50)
+rmse(knn_test$expenses, knn.50$pred)
+
+knn.75 <- knn.reg(train = knn_train.x, test = knn_test.x, y = knn_train$expenses, k = 75)
+rmse(knn_test$expenses, knn.75$pred)
+
+knn.100 <- knn.reg(train = knn_train.x, test = knn_test.x, y = knn_train$expenses, k = 100)
+rmse(knn_test$expenses, knn.100$pred)
+
+knn.500 <- knn.reg(train = knn_train.x, test = knn_test.x, y = knn_train$expenses, k = 500)
+rmse(knn_test$expenses, knn.500$pred)
+
+#Going by RMSE, all these KNN models appear to do about the same (very badly!)
+#The best one we find is at k = 19, but realistically the differences are small enough that it shouldn't matter much
+#The KNN RMSE also does not appear to be monotonic, so it is hard to find an optimal k without testing several values
+#Theoretically we could try a loop here to find the best KNN given all of them.
+#However, the non-monotonicity would mean we have to loop over all possible k!
+# There is little indication it is worth the computational resources to do so.
 
 #GLM section
 #let's start by restating mlr_four as a GLM
@@ -191,7 +271,7 @@ rmse(test$expenses, predict_ln)
 #however, further research suggests that I have to do a transformation to get the right RMSE
 #Idea: transform the predictors back to lognormal variables
 
-rmse(test$expenses, exp(pred_ln + 0.5*summary(glm_ln)$dispersion))
+rmse(test$expenses, exp(predict_ln + 0.5*summary(glm_ln)$dispersion))
 #once again the RMSE hates this! huh.
 
 #this is (presumably) insurance data, so let's try modelling expenses with a Tweedie distribution
@@ -319,7 +399,7 @@ predict_smokebmi <- predict(mlr_four_smokebmi, newdata = test)
 rmse(test$expenses, predict_smokebmi)
 
 #and if we log expenses:
-mlr_four_ln_smokebmi <- lm(log(expenses) ~ age + bmi + children + smoker + bmi*smoker, data = train)
+mlr_four_ln_smokebmi <- glm(log(expenses) ~ age + bmi + children + smoker + bmi*smoker, family = gaussian(link = "identity"), data = train)
 summary(mlr_four_ln_smokebmi)
 
 predict_ln_smokebmi <- predict(mlr_four_ln_smokebmi, newdata = test)
@@ -335,17 +415,16 @@ residualPlots(mlr_four_ln_smokebmi, terms = ~ 1, fitted = TRUE, groups = "smoker
 #so maybe it is just correct, even though the diagnostics look wrong???
 
 #it should not matter, but let's look at the model with the children variable removed
-mlr_three_ln_smokebmi <- lm(log(expenses) ~ age + bmi + smoker + bmi*smoker, data = train)
+mlr_three_ln_smokebmi <- glm(log(expenses) ~ age + bmi + smoker + bmi*smoker, family = gaussian(link = "identity"), data = train)
 mlr_three_smokebmi <- lm(expenses ~ age + bmi + smoker + bmi*smoker, data = train)
 
 summary(mlr_three_ln_smokebmi)
 summary(mlr_three_smokebmi)
 
-predict_ln_three_smokebmi <- predict(mlr_three_ln_smokebmi, newdata = test)
+predict_three_ln_smokebmi <- predict(mlr_three_ln_smokebmi, newdata = test)
 predict_three_smokebmi <- predict(mlr_three_smokebmi, newdata = test)
 
-#rmse(test$expenses, predict_ln_three_smokebmi)
-rmse(test$expenses, exp(predict_three_smokebmi + 0.5*summary(mlr_three_smokebmi)$dispersion))
+rmse(test$expenses, exp(predict_three_ln_smokebmi + 0.5*summary(mlr_three_ln_smokebmi)$dispersion))
 rmse(test$expenses, predict_three_smokebmi)
 
 #as expected, this performs similarly, and the untransformed response is better
@@ -447,4 +526,33 @@ AIC(glm_final_final)
 BIC(glm_final_final)
 predict_final_final <- predict(glm_final_final, newdata = test)
 rmse(test$expenses, exp(predict_final_final + 0.5*summary(glm_final_final)$dispersion))
+
+#I believe this is the best possible model given the information that we have.
+#The distribution of expenses seems to be clearly lognormal; it is skewed right without a log transformation and looks normal afterwards.
+#Therefore, I want to model expenses as a lognormal response if possible.
+#Most models with a lognormal expense response looked questionable, but there is a clear improvement once we consider interactions between variables.
+#However, the interactions do decrease the interpretability of the model a bit -- why the variables interact is unclear.
+#The effects of having children on the other variables in particular do not seem to make sense a priori.
+#It is also not clear why age and smokeryes have a negative effect when interacted.
+#However, the residual plot analysis strongly indicated that some level of interactions was necessary.
+#The smokers, in particular, seem to follow a different model from the rest.
+#There are also enough non-smokers who follow a similar residual pattern that other form of interaction seems like it would be helpful.
+#It is possible that there is a better way to address the residual pattern, but I believe some treatment is necessary.
+#There is a separate problem that I intentionally chose a model with a slightly higher RMSE.
+#I think this is defensible because the alternative was a linear response model that didn't fit the structure of the data.
+#That model also had higher BIC and AIC in training, so there was strong evidence that it did not fit the structure of the data very well.
+#However, it is still possible that we chose a bad model for prediction purposes thanks to the higher RMSE.
+#The most important variables driving expenses seem to be smoking and age. This is likely because they create health risks (biologically).
+#Both older people and smokers have higher expenses, and they have further interactions with other terms.
+#BMI appears to increase the expense associated with smoking significantly. It does not appear to matter by itself.
+#This is somewhat surprising to me given that high BMI can be a major health risk (like with obesity.)
+#However, BMI can also be driven by genetics not associated with health risks, so this does not seem unreasonable.
+#Interestingly, having more children adds to expenses at base, but it actually decreases the expenses associated with smoking and age.
+#Perhaps the effects of pregnancy creates health risks for women? 
+#I would think a priori the problem might be a correlation with age, but diagnostics revealed no collinearity issues in this dataset.
+#Originally it seemed that having children would not be important.
+#However, in the final model the effect of having five children can be approximately as large as being a smoker!
+#This could be because children are included in the policy expenses, though this is unclear without more information about the dataset.
+
+save.image()
 
